@@ -49,24 +49,6 @@ Map every retained device to a Kconfig option and firmware, if needed. Use actua
 4. Start from tinyconfig, enable only the allowlist and its dependency closure plus explicitly justified base, boot, recovery and security features. Keep required root-device/Btrfs drivers built in or in the minimal initramfs. Exclude unrelated GPU vendors, unrelated network/storage/audio controllers, unused architectures and legacy peripheral drivers. Preserve USB/HID and hotplug classes needed for current peripherals or explicitly agreed recovery scenarios.
 5. Audit the resolved Kconfig, installed module tree, built-in module metadata, firmware files and initramfs against the allowlist. Generate module dependencies for the target kernel; check that every detected required device has a matching driver and firmware, verify module signatures as appropriate, and report both retained and removed components with sizes. Any unexplained driver, missing required device, unresolved dependency, firmware error or broken boot path blocks physical deployment. Do not treat a VM's devices as the PC's hardware or a VM pass as proof of native driver compatibility.
 
-#### Reference profile for my PC (confirm against live hardware)
-
-The expected PC is an AMD Ryzen 5 3600 (Zen 2), Radeon RX 590, and Gigabyte B450M DS3H. Use this profile as an explicit required-support checklist, not as a substitute for hardware detection. Resolve the actual PCI/USB IDs, existing bindings, storage layout, firmware and kernel Kconfig before selecting a driver. If detected hardware differs, report the discrepancy and adapt the allowlist rather than installing incompatible extras.
-
-| Component | Required support on the confirmed hardware |
-|---|---|
-| CPU | Matching AMD CPU microcode, early microcode loading where applicable, Zen 2 compiler tuning verified against CPU capabilities, AMD power management |
-| GPU | AMDGPU kernel driver and only the required Polaris firmware for the RX 590, including compatible dependencies |
-| Chipset | AMD B450 platform support, PCI/PCIe, ACPI, and AMD IOMMU |
-| Ethernet | Detected Realtek controller; use r8169 if its device ID and actual driver support confirm it, with only required firmware |
-| Audio | Realtek HDA codec, snd_hda_intel (also used on AMD hardware), required codec and detected HDMI/DisplayPort audio support |
-| Storage | AHCI/SATA or NVMe as detected, retaining both only if required for installed or explicitly agreed recovery devices; boot-critical drivers available before root mount |
-| USB | xHCI host controller, USB HID, keyboard/mouse, and dependencies needed by detected peripherals |
-| Temperature sensors | k10temp for the supported AMD CPU, hwmon and required sensor dependencies |
-| Security | TPM 2.0 access, appropriate EFI/Secure Boot support and verified boot artifact signatures; preserve the existing trust chain |
-
-Validate CPU microcode, GPU initialization, PCIe/IOMMU, actual network connection, audio enumeration, persistent storage, USB input, sensor readings, TPM detection and Secure Boot state on physical hardware after approved deployment. Do not claim that kernel support alone provides a complete graphical desktop, working userspace audio or a fully signed boot chain. Keep graphical and gaming userspace optional, as defined above.
-
 ### 2. Build and stage
 
 Compile on the host or in an isolated build environment. Pin versions, source URLs, checksums, configure/build flags, and licenses in a reproducible manifest. Use staged installation and strip debug symbols only where safe. Do not remove required symlinks, license files, runtime libraries, locales needed by applications, or ABI features. Prefer size optimization where it does not harm required capabilities.
