@@ -10,7 +10,7 @@ Build an independent, minimal Linux system from verified upstream sources. The i
 ## Non-negotiable target
 
 - x86_64, optimized for the detected CPU; use x86-64-v3 or a vendor-specific target only after verifying CPU support. Retain compatibility with required native binaries.
-- Latest stable Linux kernel verified at kernel.org at build time. Begin with `make tinyconfig` and explicitly enable necessary features. Do not assume tinyconfig is a usable boot or desktop configuration.
+- Latest upstream Linux mainline release (including release candidates) verified at kernel.org at build time. Select the latest published mainline tag rather than linux-next, a stable/LTS branch, or an arbitrary moving development commit. Pin and verify the exact source tag and signature; record the kernel release and commit in the build manifest. Begin with `make tinyconfig` and explicitly enable necessary features. Do not assume tinyconfig is a usable boot or desktop configuration. Mainline release candidates can have regressions: require the VM and native pre-deployment checks described below, preserve the last known-good signed boot entry, and stop for review if a candidate fails. Do not silently switch to a stable kernel.
 - Dinit as PID 1 with dinitctl, console login, safe service supervision, shutdown and reboot.
 - Limine on a persistent SSD with a Btrfs root and Zstd compression. Keep the EFI System Partition in its required FAT format.
 - GNU glibc and Bash, BusyBox utilities, cURL with TLS and trusted CA certificates, archive/decompression tools (tar, gzip, xz, zstd), btrfs-progs, kmod, and a minimal DHCP/DNS networking setup. Include required library dependencies and a working device manager (prefer BusyBox mdev if it meets the detected requirements).
