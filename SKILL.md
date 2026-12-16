@@ -14,6 +14,14 @@ Build an independent, minimal Linux system from verified upstream sources. The i
 - Dinit as PID 1 with dinitctl, console login, safe service supervision, shutdown and reboot.
 - Limine on a persistent SSD with a Btrfs root and Zstd compression. Keep the EFI System Partition in its required FAT format.
 - GNU glibc and Bash, BusyBox utilities, cURL with TLS and trusted CA certificates, archive/decompression tools (tar, gzip, xz, zstd), btrfs-progs, kmod, and a minimal DHCP/DNS networking setup. Include required library dependencies and a working device manager (prefer BusyBox mdev if it meets the detected requirements).
+- Install the following required minimal runtime utilities in the final root filesystem, not just on the build host. Build or select only required runtime components and dependencies, with no development toolchain or systemd dependency:
+  - libstdc++ (and libgcc_s or other required GCC runtime library components) for Dinit and native C++ application compatibility; do not install a compiler.
+  - util-linux for disk and system operations (including suitable mount, lsblk, blkid, findmnt, flock and other essential commands). Resolve overlaps with BusyBox explicitly; retain GNU/standard utility functionality needed by the selected tools.
+  - dosfstools for FAT/EFI filesystem inspection and maintenance; do not format storage without explicit target approval.
+  - efibootmgr for UEFI boot entry inspection and management; do not create, delete, reorder or alter firmware boot entries without explicit approval.
+  - pciutils and usbutils for PCI and USB hardware detection.
+  - iproute2 for full network configuration, diagnostics and routing, in addition to the minimal DHCP/DNS setup.
+  - chrony (chronyd and chronyc) for accurate system time. Configure a dedicated Dinit service, synchronize after network availability using configured NTP sources, and preserve a working RTC/timekeeping configuration. Use least privilege supported by the build; no unnecessary ancillary services.
 - Include Fastfetch and create /etc/os-release with NAME="Linux From AI", PRETTY_NAME="Linux From AI", ID=lfa. Let Fastfetch append the actual architecture, rather than hardcoding it in the OS name.
 - No package manager, compiler, graphical desktop, AI agent, browser, GTK, Qt, systemd, or unnecessary drivers, daemons, and firmware in the base target. Host tools may be used to build it. Add optional features only when requested.
 
@@ -55,7 +63,7 @@ Produce a separate snapshot/rollback scheme covering the root and coordinated bo
 
 ### 3. Validate without touching the host
 
-Boot the staged filesystem in a disposable QEMU/KVM virtual disk (no ISO required). Include VM-specific drivers only in a separate test kernel configuration, or explicitly track them if needed for recovery. Verify Dinit PID 1, login, filesystem persistence, reboot/shutdown, network/DNS, HTTPS, archive extraction, native ELF binaries, correct os-release/Fastfetch identity, snapshot and rollback. Test a failed update and recovery. Validate the hardware-specific kernel separately against the audit; a VM pass is not proof of physical GPU or network support.
+Boot the staged filesystem in a disposable QEMU/KVM virtual disk (no ISO required). Include VM-specific drivers only in a separate test kernel configuration, or explicitly track them if needed for recovery. Verify Dinit PID 1, login, filesystem persistence, reboot/shutdown, network/DNS, iproute2, chrony synchronization, HTTPS, archive extraction, native ELF binaries, libstdc++ linkage, PCI/USB detection, read-only EFI inspection and disk utility smoke tests, correct os-release/Fastfetch identity, snapshot and rollback. Test a failed update and recovery. Validate the hardware-specific kernel separately against the audit; a VM pass is not proof of physical GPU or network support.
 
 Measure actual apparent and allocated disk size (including kernel, firmware, initramfs, and filesystem overhead separately), idle RAM, CPU, and boot time. Report test methodology and repeatability. Treat size and performance targets as goals, not facts. Preserve the kernel configuration, build manifest, logs, checksums and test results.
 
