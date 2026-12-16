@@ -29,24 +29,6 @@ Hardware minimization is mandatory: enumerate the real PC, map each device ID to
 
 The base is deliberately console-only. Desktop software, gaming libraries, compilers and AI agents are not preinstalled. Install them separately as needed.
 
-## My PC hardware profile
-
-Confirm the expected Ryzen 5 3600, Radeon RX 590 and Gigabyte B450M DS3H against actual hardware IDs before selecting drivers:
-
-| Component | Required support |
-|---|---|
-| CPU | AMD microcode, Zen 2 optimizations |
-| GPU | AMDGPU, matching Polaris firmware |
-| Chipset | AMD B450, PCIe, ACPI, AMD IOMMU |
-| Ethernet | Realtek; r8169 if confirmed by device ID |
-| Audio | Realtek HDA, snd_hda_intel and required codecs |
-| Storage | AHCI or NVMe as detected |
-| USB | xHCI, HID |
-| Temperature sensors | k10temp, hwmon |
-| Security | TPM 2.0, Secure Boot and existing trusted signing chain |
-
-The profile is a hardware verification checklist, not a hardcoded driver bundle. Include only matched hardware drivers and necessary dependencies; adapt to actual detected devices and test physical hardware after approved deployment.
-
 ## Use the skill
 
 Clone this repository on the intended build host, or open the [SKILL.md](SKILL.md) in your coding agent and ask:
