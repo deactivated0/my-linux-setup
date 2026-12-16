@@ -13,6 +13,12 @@ A prompt skill for creating a personalized, minimal **Linux From AI x86_64** sys
 | Userspace | BusyBox, GNU Bash, glibc |
 | Downloads | cURL, TLS, CA certificates |
 | Essential tools | tar, gzip, xz, zstd, btrfs-progs, kmod, minimal networking, Fastfetch |
+| C++ runtime | libstdc++ and required runtime libraries |
+| Disk and system operations | util-linux |
+| EFI management | dosfstools, efibootmgr |
+| Hardware detection | pciutils, usbutils |
+| Network configuration | iproute2 |
+| Accurate system time | chrony under Dinit |
 | Drivers | Exact detected device IDs, required driver dependencies and matching firmware only |
 | Software | Native ELF binaries; no traditional package manager |
 | Deployment | Persistent SSD, no ISO |
