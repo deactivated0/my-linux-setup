@@ -6,7 +6,7 @@ A prompt skill for creating a personalized, minimal **Linux From AI x86_64** sys
 
 | Component | Choice |
 |---|---|
-| Kernel | Latest stable Linux, customized from tinyconfig |
+| Kernel | Latest upstream Linux mainline (including RCs), customized from tinyconfig |
 | Init | Dinit |
 | Bootloader | Limine |
 | Filesystem | Btrfs with Zstd compression and snapshots |
@@ -16,6 +16,8 @@ A prompt skill for creating a personalized, minimal **Linux From AI x86_64** sys
 | Drivers | Detected hardware and required firmware |
 | Software | Native ELF binaries; no traditional package manager |
 | Deployment | Persistent SSD, no ISO |
+
+The kernel follows the latest published upstream mainline tag at build time, including release candidates, not linux-next or the stable/LTS branches. Mainline candidates can regress; test them and retain a known-good recovery boot entry before deployment.
 
 The base is deliberately console-only. Desktop software, gaming libraries, compilers and AI agents are not preinstalled. Install them separately as needed.
 
