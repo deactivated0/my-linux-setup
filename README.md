@@ -13,11 +13,13 @@ A prompt skill for creating a personalized, minimal **Linux From AI x86_64** sys
 | Userspace | BusyBox, GNU Bash, glibc |
 | Downloads | cURL, TLS, CA certificates |
 | Essential tools | tar, gzip, xz, zstd, btrfs-progs, kmod, minimal networking, Fastfetch |
-| Drivers | Detected hardware and required firmware |
+| Drivers | Exact detected device IDs, required driver dependencies and matching firmware only |
 | Software | Native ELF binaries; no traditional package manager |
 | Deployment | Persistent SSD, no ISO |
 
 The kernel follows the latest published upstream mainline tag at build time, including release candidates, not linux-next or the stable/LTS branches. Mainline candidates can regress; test them and retain a known-good recovery boot entry before deployment.
+
+Hardware minimization is mandatory: enumerate the real PC, map each device ID to the selected kernel's drivers and Kconfig options, generate a driver/firmware allowlist, and audit the resulting kernel, module tree and firmware files against it. Do not copy a full distribution's modules or firmware bundle. Retain essential boot, security, recovery and required hotplug support; report uncertainty and validate before physical deployment.
 
 The base is deliberately console-only. Desktop software, gaming libraries, compilers and AI agents are not preinstalled. Install them separately as needed.
 
