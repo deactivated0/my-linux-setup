@@ -28,6 +28,10 @@ The kernel follows the latest published upstream mainline tag at build time, inc
 
 Hardware minimization is mandatory: enumerate the real PC, map each device ID to the selected kernel's drivers and Kconfig options, generate a driver/firmware allowlist, and audit the resulting kernel, module tree and firmware files against it. Do not copy a full distribution's modules or firmware bundle. Retain essential boot, security, recovery and required hotplug support; report uncertainty and validate before physical deployment.
 
+## Reference PC
+
+The supplied [reference PC profile](docs/reference-pc.md) covers the Ryzen 5 3600, RX 590, storage, networking and proposed kernel choices. The agent must verify the actual target before building. Other PCs require their own audit.
+
 ## Optional performance tuning
 
 The kernel starts from tinyconfig and the actual PC's driver and firmware allowlist. Choose a minimal, balanced, gaming/low-latency, throughput, power-sensitive or custom configuration; leave unwanted tweaks out.
