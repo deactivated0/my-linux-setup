@@ -37,6 +37,8 @@ Use only verified upstream releases; check cryptographic signatures and trusted 
 
 ### 1. Hardware audit and plan
 
+For the user's reference PC, consult [the reference profile](docs/reference-pc.md) when available. Treat it as a dated planning aid and verify its observations against the actual target. If the skill was copied without the profile, obtain a fresh target audit. Never apply this profile to a different PC or treat proposed settings as validated. Use the profile's driver candidates and recovery notes to guide the audit, including the Realtek Ethernet driver choice and Secure Boot checks.
+
 Collect available read-only evidence: `uname -a`, `lscpu`, `lspci -nnk`, `lsusb`, `lsmod`, `lsblk -f`, `findmnt`, `ip link`, `/sys` modaliases, current kernel config if available, firmware requirements, and firmware/boot mode. Identify CPU/microcode, GPU, chipset, storage/controller, filesystem, Ethernet/Wi-Fi, audio, HID, USB, TPM and boot requirements. Exclude serial numbers and credentials from shared reports.
 
 Map every retained device to a Kconfig option and firmware, if needed. Use actual detection, not a fixed driver list. Loaded modules alone are insufficient: account for boot-critical drivers, hotplug, suspend/resume, recovery, and optional peripherals that are required but not active. Report unsupported or uncertain hardware. Ask only for blocking choices. Generate a component/version manifest, build plan, estimated sizes, and a rollback plan.
