@@ -170,6 +170,7 @@ The following describes the repository's default build workflow. The skill curre
 | Init | Dinit |
 | Bootloader | Limine |
 | Filesystem | Btrfs with Zstd compression and snapshots |
+| Additional kernel filesystems | Built-in EROFS and loop devices, with supported EROFS options enabled |
 | Userspace | BusyBox, GNU Bash, glibc |
 | Downloads | cURL, TLS, CA certificates |
 | Essential tools | tar, gzip, xz, zstd, btrfs-progs, kmod, minimal networking, Fastfetch |
@@ -209,6 +210,8 @@ The kernel starts from tinyconfig and the actual PC's driver and firmware allowl
 The agent detects CPU support, verifies the exact mainline revision and normalized Kconfig, checks patch compatibility and resolves added dependencies. No blanket patchset or generic distribution config. Unsupported features require a reviewed alternative; no silent kernel downgrade. No security weakening or guaranteed performance claims. Profile-guided optimization without a compatible representative profile is deferred. The required Dinit, Btrfs, Limine and package-manager-free base remain unchanged.
 
 See the [kernel performance menu in the skill](SKILL.md#optional-cachyos-inspired-kernel-performance-menu) and the general [Linux From AI kernel tuning guide](https://github.com/deactivated0/linux-from-ai/blob/main/docs/kernel-tuning.md). Inspiration and version-specific references are listed in the skill.
+
+The kernel baseline also includes built-in EROFS and loop device support. The build resolves supported `EROFS_FS_*` Boolean options against the pinned kernel and records unavailable options and any overhead from debugging or experimental features.
 
 The default build specification describes a console-only base. The audited installation above additionally includes the user's labwc and Weylume desktop and gaming components.
 
