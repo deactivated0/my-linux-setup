@@ -91,6 +91,23 @@ Compile on the host or in an isolated build environment. Pin versions, source UR
 
 From tinyconfig, enable x86_64, ELF execution, process and memory management, console/TTY, devtmpfs, procfs, sysfs, tmpfs, Btrfs, required compression and storage drivers, networking (including Unix sockets, IPv4, IPv6 if needed), PCI/USB, ACPI, CPU frequency/thermal and security features, modules and firmware loading where required, IPC, PTYs, futexes, epoll, inotify, and compatibility/security features needed by native AI terminal binaries. Keep the relevant namespace, cgroup, seccomp, user ID and random number support. Enable appropriate EFI, TPM, microcode and signed-module support without bypassing the existing trust chain. Select built-in root/storage drivers or use a verified minimal initramfs. Review kernel dependency resolution with olddefconfig; compare the resolved config and the audit, not just requested settings. Apply the reviewed optional performance choices only after verifying compatibility and repeat the hardware-driver allowlist audit. Do not restore unrelated drivers to enable an optional feature.
 
+### EROFS and loop devices
+
+Include the following built-in kernel settings in the baseline, alongside the existing Btrfs root support:
+
+```text
+CONFIG_EROFS_FS=y
+CONFIG_EROFS_FS_XATTR=y
+CONFIG_EROFS_FS_POSIX_ACL=y
+CONFIG_EROFS_FS_SECURITY=y
+CONFIG_EROFS_FS_ZIP=y
+CONFIG_BLK_DEV_LOOP=y
+```
+
+Also enable every Boolean `EROFS_FS_*` option supported by the pinned kernel and its Kconfig dependencies, as requested. This includes available compression formats, file-backed support, debugging, per-CPU workers and experimental features. Check accelerator dependencies against the target hardware. Debugging and high-priority workers can add overhead, so record their inclusion and effects in the build report. Keep integer settings such as `EROFS_FS_ZIP_LZMA_DEFAULT_MAX_STREAMS` and `BLK_DEV_LOOP_MIN_COUNT` at their Kconfig defaults unless explicitly configured. Do not treat a wildcard as a literal Kconfig symbol.
+
+After `make olddefconfig`, verify the resolved built-in settings and supported Boolean options against the pinned source. Record any unavailable symbols or unmet dependencies and their reasons. Preserve Btrfs as the root filesystem. These settings add filesystem and loop capabilities without requiring an EROFS root image.
+
 For AMD hardware, enable the appropriate detected CPU and GPU drivers; include only matching microcode and firmware. Do not bundle Mesa, Vulkan or desktop libraries in the console-only base; document how to add them later for gaming. Preserve 32-bit execution support when required by planned gaming use; install 32-bit userspace libraries only as a separate approved addition. Do not claim compatibility with particular games or anti-cheat without testing.
 
 Create the real root directory tree, dynamic loader and dependent libraries, users/groups, non-root login, permissions, secure RNG, early mounts, device management, network/DNS, CA trust, persistent logging as needed, and Dinit service definitions. Verify ELF interpreter and library closure against the staged root, not host libraries. Make no claims of a bootable system until verified.
