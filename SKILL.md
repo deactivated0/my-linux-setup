@@ -106,7 +106,9 @@ CONFIG_EROFS_FS_ZIP=y
 CONFIG_BLK_DEV_LOOP=y
 ```
 
-Also enable every Boolean `EROFS_FS_*` option supported by the pinned kernel and its Kconfig dependencies, as requested. This includes available compression formats, file-backed support, debugging, per-CPU workers and experimental features. Check accelerator dependencies against the target hardware. Debugging and high-priority workers can add overhead, so record their inclusion and effects in the build report. Keep integer settings such as `EROFS_FS_ZIP_LZMA_DEFAULT_MAX_STREAMS` and `BLK_DEV_LOOP_MIN_COUNT` at their Kconfig defaults unless explicitly configured. Do not treat a wildcard as a literal Kconfig symbol.
+Retain EROFS and loop devices for Waydroid. Enable supported EROFS compression formats required by the actual Android system/vendor images (including LZ4, LZMA, DEFLATE or Zstd where required). Disable EROFS debugging and leave experimental features off unless required by the images or explicitly approved. Keep integer settings at their Kconfig defaults unless justified. Resolve symbols and dependencies against the pinned kernel; do not treat a wildcard as a literal Kconfig symbol.
+
+For Waydroid compatibility, retain `CONFIG_ANDROID_BINDER_IPC=y`, `CONFIG_ANDROID_BINDERFS=y` and `CONFIG_MEMFD_CREATE=y` where supported, plus required namespaces, cgroups, networking and device access. Verify resolved configuration, BinderFS mounting, loop-backed EROFS image mounting and Waydroid startup on the target. Do not weaken security or install Waydroid itself without approval.
 
 After `make olddefconfig`, verify the resolved built-in settings and supported Boolean options against the pinned source. Record any unavailable symbols or unmet dependencies and their reasons. Preserve Btrfs as the root filesystem. These settings add filesystem and loop capabilities without requiring an EROFS root image.
 
