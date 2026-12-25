@@ -209,6 +209,10 @@ The kernel starts from tinyconfig and the actual PC's driver and firmware allowl
 
 The agent detects CPU support, verifies the exact mainline revision and normalized Kconfig, checks patch compatibility and resolves added dependencies. No blanket patchset or generic distribution config. Unsupported features require a reviewed alternative; no silent kernel downgrade. No security weakening or guaranteed performance claims. Profile-guided optimization without a compatible representative profile is deferred. The required Dinit, Btrfs, Limine and package-manager-free base remain unchanged.
 
+### Preferred reference-PC performance preset
+
+For Ryzen 5 3600 / RX 590 performance builds, prefer compatible BORE, sched_ext with BPF/JIT/BTF, optional Dinit-managed scx_lavd, AutoFDO/Propeller with valid profiles, NTSYNC, supported AMD P-State/CPPC, MGLRU, madvise transparent huge pages, tickless idle and automatic AMDGPU runtime power management. Offer ZRAM when memory pressure warrants it and verified BBRv3 when compatible. Retain native Zen 2 tuning, ThinLTO, latest mainline, Waydroid support and security protections. These are proposed build choices, not claims about the currently running kernel; unsupported features are deferred and recorded.
+
 See the [kernel performance menu in the skill](SKILL.md#optional-cachyos-inspired-kernel-performance-menu) and the general [Linux From AI kernel tuning guide](https://github.com/deactivated0/linux-from-ai/blob/main/docs/kernel-tuning.md). Inspiration and version-specific references are listed in the skill.
 
 The kernel baseline also includes built-in EROFS and loop device support. For Waydroid compatibility, retain required EROFS compression formats, loop devices, Android Binder IPC, BinderFS and memfd support. Disable unnecessary EROFS debugging and leave experimental features off unless required or explicitly approved. Resolve all symbols against the pinned kernel and validate actual Android image mounting and Waydroid startup.
