@@ -211,7 +211,7 @@ The agent detects CPU support, verifies the exact mainline revision and normaliz
 
 See the [kernel performance menu in the skill](SKILL.md#optional-cachyos-inspired-kernel-performance-menu) and the general [Linux From AI kernel tuning guide](https://github.com/deactivated0/linux-from-ai/blob/main/docs/kernel-tuning.md). Inspiration and version-specific references are listed in the skill.
 
-The kernel baseline also includes built-in EROFS and loop device support. The build resolves supported `EROFS_FS_*` Boolean options against the pinned kernel and records unavailable options and any overhead from debugging or experimental features.
+The kernel baseline also includes built-in EROFS and loop device support. For Waydroid compatibility, retain required EROFS compression formats, loop devices, Android Binder IPC, BinderFS and memfd support. Disable unnecessary EROFS debugging and leave experimental features off unless required or explicitly approved. Resolve all symbols against the pinned kernel and validate actual Android image mounting and Waydroid startup.
 
 The default build specification describes a console-only base. The audited installation above additionally includes the user's labwc and Weylume desktop and gaming components.
 
