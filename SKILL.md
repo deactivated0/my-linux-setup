@@ -71,6 +71,18 @@ Keep the hardware-specific tinyconfig baseline mandatory; performance tuning is 
 | Gaming and virtualization subsystems | CONFIG_NTSYNC for compatible Wine/Proton, KVM with the appropriate vendor driver, and vhost only if requested. |
 | Performance patches | Selected, verified CachyOS, BORE, BBRv3, Clear Linux-derived improvements or user-requested changes compatible with the exact kernel revision. |
 
+#### Preferred Zen 2 / Polaris gaming and low-latency preset
+
+For the detected Ryzen 5 3600 and RX 590 reference PC, recommend this preset by default for performance-oriented builds, subject to the existing approval, compatibility and hardware-minimization gates:
+
+- Retain latest verified upstream mainline (including RCs), supported Zen 2 native tuning, Clang ThinLTO, 1000 Hz, dynamic full preemption and tickless idle.
+- Prefer version-matched BORE when available; enable sched_ext with required BPF, JIT and BTF dependencies. Offer scx_lavd as an optional Dinit-managed scheduler, with safe detachment and fallback to the native fair scheduler (BORE only if compatible and present). Never run competing schedulers simultaneously.
+- Prefer AutoFDO and Propeller with compatible representative profiles; defer profile-guided optimization until valid profiles exist. Do not stack incompatible PGO modes.
+- Enable NTSYNC for compatible Wine/Proton. Prefer AMD P-State and CPPC only if firmware and hardware support them; otherwise retain a functional CPU frequency driver.
+- Enable MGLRU where supported, transparent huge pages with madvise policy, and tickless idle. Offer ZRAM only when justified by memory pressure; avoid unnecessary swap services or simultaneous redundant compression policies.
+- Retain automatic AMDGPU runtime power management where supported; do not force unsupported Polaris power states. Prefer verified compatible BBRv3 only if available, otherwise retain upstream BBR; do not claim UDP gaming latency gains.
+- Preserve Waydroid, EROFS, BinderFS, Btrfs, security mitigations, signing and recovery. Resolve all Kconfig dependencies and record actual runtime activation, size overhead and deferred features. Never downgrade mainline or apply incompatible patches to satisfy the preset.
+
 **CPU:** Verify CPUID, required instruction subsets and extended CPU state where relevant on the physical target, including any CPUs on which the image must run. For example, select znver2 for an appropriate Zen 2 CPU if supported; never choose znver4 or v4 just because they are newer. For kernel builds use the pinned source's supported Kconfig/build mechanisms; do not inject arbitrary application CFLAGS, raw global -march flags, -march=native on a different build host, unsafe SIMD/FPU usage or -Ofast. Select a generic compatible target when evidence is incomplete or portability is required. CPU-targeted userspace binaries are a separate optional choice with their own ISA/ABI constraints.
 
 **Scheduling:** Validate exact patch and Kconfig support, including whether BORE and sched_ext coexist on the selected release. A sched_ext-enabled kernel does not activate a scheduler on its own. Build/install only the chosen compatible scheduler and necessary runtime dependencies if approved; give it a Dinit service with safe startup, shutdown and native fair-scheduler fallback. Support hot-swapping by stopping/detaching the active scheduler before starting another if the selected implementations support it. Never run competing scheduler daemons simultaneously. Verify runtime BPF API compatibility and distinguish enabled capability from active policy. 1000 Hz and preemption can improve responsiveness in some workloads at the cost of overhead and energy; do not assume a guaranteed win or default to real-time.
