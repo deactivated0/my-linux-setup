@@ -215,6 +215,10 @@ For Ryzen 5 3600 / RX 590 performance builds, prefer compatible BORE, sched_ext 
 
 Additional selective CachyOS candidates for the reference PC: POC idle selection, wakeup affinity, preempt-IPI, applicable scheduler/MM changes, vmalloc, MGLRU/reclaim/compaction and shmem hugepage improvements; supported Zen 2 AMD P-State changes, applicable Polaris DRM fairness, and device-specific BFQ/mq-deadline or optional ADIOS. Only integrate reviewed, version-matched, hardware-relevant changes not already upstream; exclude unrelated hardware and experimental features. See SKILL.md for validation and deferral rules.
 
+### Custom reference-PC kernel development
+
+The performance roadmap additionally targets Zen 2 CCX/SMT-aware scheduling, adaptive migration and wakeups, Polaris DMA fences/interrupts/TTM, Btrfs latency, adaptive reclaim, CPU frequency response, boot initcalls, RTL8169 networking and workload-specific compiler profiles. These are custom patch development objectives, not implemented kernel changes. See SKILL.md for implementation, regression testing, native CachyOS comparison and promotion gates. Preserve Waydroid, security and recovery.
+
 See the [kernel performance menu in the skill](SKILL.md#optional-cachyos-inspired-kernel-performance-menu) and the general [Linux From AI kernel tuning guide](https://github.com/deactivated0/linux-from-ai/blob/main/docs/kernel-tuning.md). Inspiration and version-specific references are listed in the skill.
 
 The kernel baseline also includes built-in EROFS and loop device support. For Waydroid compatibility, retain required EROFS compression formats, loop devices, Android Binder IPC, BinderFS and memfd support. Disable unnecessary EROFS debugging and leave experimental features off unless required or explicitly approved. Resolve all symbols against the pinned kernel and validate actual Android image mounting and Waydroid startup.
